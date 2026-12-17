@@ -50,7 +50,7 @@ final class LoopMulticurlHandler extends WakeSource implements Deadlined
     private array $fds = [];
 
     /** Absolute hrtime(true) curl wants its timeout action at, or null when it wants none. */
-    private ?int $due_at = null;
+    private int|float|null $due_at = null;
 
     public function __construct(
         private readonly Loop $loop,
@@ -105,7 +105,7 @@ final class LoopMulticurlHandler extends WakeSource implements Deadlined
         Utils::queue()->run();
     }
 
-    public function dueAt(): ?int
+    public function dueAt(): int|float|null
     {
         // Idle yet still here: streams are left to close. Already due, so each turn's sync drops or
         // closes them and fire() checks again whether the handler can leave.
